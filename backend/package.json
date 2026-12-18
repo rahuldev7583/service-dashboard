@@ -1,0 +1,23 @@
+{
+    "name": "service-dashboard-api",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "bun --watch src/index.ts",
+        "start": "bun src/index.ts",
+        "typecheck": "tsc --noEmit",
+        "test": "bun test"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "cors": "^2.8.5",
+        "zod": "^4.1.0"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "@types/express": "^5",
+        "@types/cors": "^2",
+        "typescript": "^5.9",
+        "prettier": "^3"
+    }
+}
