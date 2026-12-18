@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { deployments, services, type Deployment, type load } from "./source";
-import { aggregate, metricNames } from "./metrics";
-import { dates, shift, windows } from "./utils";
+import { deployments, services, type Deployment, type load } from "./source.js";
+import { aggregate, metricNames } from "./metrics.js";
+import { dates, shift, windows } from "./utils.js";
 
 const sortFields = [
     ...metricNames.filter((m) => m !== "p95_ms"),

@@ -101,7 +101,8 @@ GET /api/v1/services?sort=error_rate_pct&order=desc
 | Variable | Where | Default |
 | --- | --- | --- |
 | `PORT` | backend | `3000` |
+| `HOST` | backend | `127.0.0.1`. Set `0.0.0.0` on container hosts such as Railway or Render. |
 | `FRONTEND_ORIGIN` | backend | Comma-separated origins allowed by CORS. Localhost dev ports are always allowed. |
 | `USAGE_FILE` | backend | `backend/service-usage.json` |
-| `SETTINGS_FILE` | backend | `backend/settings.json` |
+| `SETTINGS_FILE` | backend | `backend/settings.json` (`/tmp/settings.json` on Vercel, reset on cold start) |
 | `VITE_API_BASE_URL` | frontend | `http://127.0.0.1:3000/api/v1` in dev, `/api/v1` in production |

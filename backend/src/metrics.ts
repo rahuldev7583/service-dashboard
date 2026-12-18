@@ -1,5 +1,5 @@
-import { key, type Row, type Deployment, type Snapshot } from "./source";
-import { dates, shift } from "./utils";
+import { key, type Row, type Deployment, type Snapshot } from "./source.js";
+import { dates, shift } from "./utils.js";
 
 export type Value = number | null;
 

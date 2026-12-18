@@ -1,7 +1,7 @@
-import { settings } from "./settings";
-import { dates, shift } from "./utils";
-import { key, type Snapshot, type Deployment } from "./source";
-import { aggregate, change, daily, ratio, type Value } from "./metrics";
+import { settings } from "./settings.js";
+import { dates, shift } from "./utils.js";
+import { key, type Snapshot, type Deployment } from "./source.js";
+import { aggregate, change, daily, ratio, type Value } from "./metrics.js";
 
 function week(snapshot: Snapshot, deployment: Deployment, end: string) {
     const rows = dates(shift(end, -6), end)

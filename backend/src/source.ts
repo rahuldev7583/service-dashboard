@@ -1,6 +1,7 @@
-import { dates } from "./utils";
+import { dates } from "./utils.js";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 export const regions: Record<string, string[]> = {
@@ -160,7 +161,8 @@ export function validate(input: unknown) {
 }
 export type Snapshot = ReturnType<typeof validate>;
 
-const source = process.env.USAGE_FILE || resolve(import.meta.dir, "../service-usage.json");
+// A URL relative to this module, so Vercel bundles the data file with the function.
+const source = process.env.USAGE_FILE || fileURLToPath(new URL("../service-usage.json", import.meta.url));
 
 let cached: { snapshot: Snapshot; id: string } | undefined;
 
@@ -168,7 +170,7 @@ export function load() {
     const warnings: string[] = [];
     try {
         const content = readFileSync(source, "utf8");
-        const id = Bun.hash(content).toString(16);
+        const id = createHash("sha1").update(content).digest("hex").slice(0, 16);
         if (cached?.id !== id) cached = { snapshot: validate(JSON.parse(content)), id };
     } catch {
         if (!cached) return null;

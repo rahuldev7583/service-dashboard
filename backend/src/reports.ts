@@ -1,8 +1,8 @@
-import { aggregate, daily, estimate, metricNames, ratio } from "./metrics";
-import { weekly } from "./alerts";
-import { healthOrder, type Context } from "./query";
-import { shift } from "./utils";
-import { settings } from "./settings";
+import { aggregate, daily, estimate, metricNames, ratio } from "./metrics.js";
+import { weekly } from "./alerts.js";
+import { healthOrder, type Context } from "./query.js";
+import { shift } from "./utils.js";
+import { settings } from "./settings.js";
 import { z } from "zod";
 
 export function quality(ctx: Context) {

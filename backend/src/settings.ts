@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { services } from "./source";
+import { services } from "./source.js";
 
 const threshold = z.number().positive().max(10000);
 const schema = z.strictObject({
@@ -37,7 +37,11 @@ const defaults: Settings = {
     spend_pct: 30,
 };
 
-const file = process.env.SETTINGS_FILE || resolve(import.meta.dir, "../settings.json");
+// Vercel functions can only write to /tmp, which is cleared on cold starts.
+const defaultFile = process.env.VERCEL
+    ? "/tmp/settings.json"
+    : fileURLToPath(new URL("../settings.json", import.meta.url));
+const file = process.env.SETTINGS_FILE || defaultFile;
 
 export let settings = existsSync(file) ? schema.parse(JSON.parse(readFileSync(file, "utf8"))) : defaults;
 export function update(body: unknown) {

@@ -3,13 +3,13 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { once } from "node:events";
-import { aggregate } from "./metrics";
-import { validate } from "./source";
+import { aggregate } from "./metrics.js";
+import { validate } from "./source.js";
 
 const temp = mkdtempSync(join(tmpdir(), "dashboard-test-"));
 process.env.SETTINGS_FILE = join(temp, "settings.json");
 process.env.PORT = "0";
-const { server } = await import("./index");
+const server = (await import("./index.js")).server!;
 if (!server.listening) await once(server, "listening");
 
 afterAll(() => {

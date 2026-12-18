@@ -1,10 +1,10 @@
 import express, { type RequestHandler, type ErrorRequestHandler, type Response } from "express";
 import cors from "cors";
-import { deployments, load, services } from "./source";
-import { settings, update } from "./settings";
-import { csv } from "./utils";
-import { context, parseQuery, serviceFilters, type Context, type Query } from "./query";
-import * as reports from "./reports";
+import { deployments, load, services } from "./source.js";
+import { settings, update } from "./settings.js";
+import { csv } from "./utils.js";
+import { context, parseQuery, serviceFilters, type Context, type Query } from "./query.js";
+import * as reports from "./reports.js";
 
 export const app = express();
 const api = express.Router();
@@ -109,6 +109,10 @@ app.use(errors);
 
 const port = Number(process.env.PORT || 3000);
 
-export const server = app.listen(port, "127.0.0.1");
+const host = process.env.HOST || "127.0.0.1";
 
-server.on("listening", () => console.log("Dashboard API listening"));
+// Vercel serves the exported app itself; everywhere else, start a server.
+export default app;
+export const server = process.env.VERCEL ? null : app.listen(port, host);
+
+server?.on("listening", () => console.log("Dashboard API listening"));
