@@ -9,7 +9,18 @@ import * as reports from "./reports";
 export const app = express();
 const api = express.Router();
 
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || "http://localhost:5173" }));
+const localOrigins = [5173, 4173].flatMap((port) => [
+    `http://localhost:${port}`,
+    `http://127.0.0.1:${port}`,
+]);
+
+const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+    .concat(localOrigins);
+
+app.use(cors({ origin: allowedOrigins }));
 
 app.use("/api/v1", api);
 

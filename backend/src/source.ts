@@ -160,7 +160,7 @@ export function validate(input: unknown) {
 }
 export type Snapshot = ReturnType<typeof validate>;
 
-const source = process.env.USAGE_FILE || resolve(import.meta.dir, "../../service-usage.json");
+const source = process.env.USAGE_FILE || resolve(import.meta.dir, "../service-usage.json");
 
 let cached: { snapshot: Snapshot; id: string } | undefined;
 
